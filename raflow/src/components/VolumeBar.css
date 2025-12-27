@@ -1,0 +1,57 @@
+.volume-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+.volume-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+}
+
+.volume-icon {
+  font-size: 16px;
+}
+
+.volume-text {
+  font-size: 12px;
+  color: #a0aec0;
+  font-family: monospace;
+}
+
+.volume-bar-track {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  height: 24px;
+  align-items: flex-end;
+}
+
+.volume-bar-segment {
+  flex: 1;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  transition: all 0.1s ease;
+}
+
+.volume-bar-segment.active {
+  animation: pulse 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scaleY(0.8);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}

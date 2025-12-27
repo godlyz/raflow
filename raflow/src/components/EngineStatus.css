@@ -1,0 +1,78 @@
+.engine-status-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  gap: 12px;
+}
+
+.engine-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.engine-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.engine-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.network-indicator {
+  font-size: 12px;
+}
+
+.network-indicator.online {
+  color: #48bb78;
+}
+
+.network-indicator.offline {
+  color: #f56565;
+}
+
+.engine-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.engine-switch-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #a0aec0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.engine-switch-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}

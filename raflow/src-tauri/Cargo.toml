@@ -1,0 +1,82 @@
+[package]
+name = "raflow"
+version = "3.0.0"
+description = "Real-time speech-to-text desktop application"
+authors = ["RAFlow Team"]
+license = "MIT"
+repository = "https://github.com/raflow/raflow"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+# Tauri Core
+tauri = { version = "2.1", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2.0"
+tauri-plugin-clipboard-manager = "2.0"
+tauri-plugin-shell = "2.0"
+tauri-plugin-notification = "2.0"
+
+# Async Runtime
+tokio = { version = "1.40", features = ["full"] }
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Utilities
+lazy_static = "1.4"
+
+# Audio Processing
+cpal = "0.15"
+rubato = "0.14"
+nnnoiseless = "0.5"
+
+# ONNX Runtime (Silero VAD) - 可选，需要时取消注释
+# ort = { version = "2.0.0-rc.9", default-features = false, features = ["download-binaries"] }
+# ndarray = "0.16"
+
+# Local Whisper ASR
+whisper-rs = "0.12"
+
+# WebSocket (ElevenLabs)
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+http = "1.0"
+
+# Input Injection
+enigo = "0.2"
+arboard = "3.4"
+
+# Window Tracking
+active-win-pos-rs = "0.9"
+
+# Data Structures
+crossbeam = "0.8"
+base64 = "0.22"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Error Handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Config & Download
+toml = "0.8"
+dirs = "5.0"
+reqwest = { version = "0.12", features = ["stream"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
